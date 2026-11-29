@@ -1,0 +1,381 @@
+﻿{
+    "workload":  "DepGuard Sentinel",
+    "repository":  "Jareth92/depguard-sentinel-agentcore",
+    "commit":  "c8201cd3a07c6d40e8418101f95a65559e87e2ba",
+    "assessment_type":  "manual_interim_not_official_skill_result",
+    "counts":  {
+                   "NOT_DEMONSTRATED":  26,
+                   "PARTIALLY_IMPLEMENTED":  26
+               },
+    "best_practices":  [
+                           {
+                               "id":  "SEC01-BP01",
+                               "title":  "Separate workloads using accounts",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "the evidence establishes a single-account prototype snapshot, not the wider organizational account design. It does not establish whether the single-account footprint is an intentional isolated sandbox or whether environments and unrelated workloads share the account. Therefore absence of workload isolation cannot be conclusively scored from this evidence alone."
+                           },
+                           {
+                               "id":  "SEC01-BP02",
+                               "title":  "Identify and validate control objectives",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "workload-specific security objectives and evidence exist. However, the reviewed artifacts do not map those objectives to selected compliance frameworks or business obligations, nor show an owner-approved control catalogue, Security Hub CSPM/Config conformance coverage, recurring control-effectiveness metrics, or an auditor-ready longitudinal evidence process."
+                           },
+                           {
+                               "id":  "SEC01-BP03",
+                               "title":  "Stay up to date with security threats and recommendations",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "software-dependency update and vulnerability signals are partially automated. The evidence does not show an end-to-end threat-intelligence intake, AWS Security Bulletins monitoring, GuardDuty/Inspector coverage across the workload, routing of findings to owners, or a defined mitigation SLA. GitHub dependency automation is not equivalent to full workload threat intelligence."
+                           },
+                           {
+                               "id":  "SEC01-BP04",
+                               "title":  "Reduce security management scope",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "The workload uses Amazon Bedrock AgentCore Harness V2 as a managed orchestration layer, while the local Python client, inline tool dispatch, and analyzer remain customer-managed components. Two historical AWS LIVE evidence records document successful Harness invocations. The associated Lambda function uses the AWS-managed Python 3.13 runtime with Runtime management set to Auto, delegating runtime version update management to AWS Lambda. These records demonstrate adoption of managed service capabilities that reduce some infrastructure and runtime maintenance. However, no approved service-selection decision record, TCO or operational trade-off analysis, or formal shared-responsibility and control-inheritance mapping was identified. The evidence does not establish a workload-level assessment of provider controls, retained responsibilities, or residual security obligations. Managed service use alone does not demonstrate that the scope reduction was deliberately assessed."
+                           },
+                           {
+                               "id":  "SEC01-BP05",
+                               "title":  "Automate deployment of standard security controls",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "CI-based code validation and security checks are automated. The workflow does not deploy a standard AWS security baseline, test infrastructure templates or policy guardrails pre-deployment, provide account/workload self-service, or demonstrate backup/recovery for standard control definitions. No IaC pipeline was identified in the inspected commit tree."
+                           },
+                           {
+                               "id":  "SEC01-BP06",
+                               "title":  "Identify threats and prioritize mitigations using a threat model",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "a workload-specific threat model exists and is connected to adversarial tests and layered controls. The reviewed evidence does not establish a maintained threat register with explicit risk ranking, mitigation ownership, prevention/detection/response mapping per threat, or a recurring review/change-trigger cadence."
+                           },
+                           {
+                               "id":  "SEC01-BP07",
+                               "title":  "Evaluate and implement new security services and features regularly",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Low",
+                               "assessment_rationale":  "the workload demonstrates recurring dependency update checks, selected source and dependency security analysis capabilities, and documented architecture review triggers for security-relevant changes. However, the reviewed evidence does not establish an owner-assigned recurring process to monitor new AWS security services and features, evaluate their relevance and impact, record adopt/defer/reject decisions, or communicate those decisions to workload stakeholders. This remains an evidence gap, not proof that informal review never occurs."
+                           },
+                           {
+                               "id":  "SEC02-BP01",
+                               "title":  "Identify principals and identity use-cases",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "several human, service, and workload identities are identified with distinct use cases. The available evidence is not a complete principal inventory for the AWS account or all external/federated/device identities, and does not map lifecycle, recovery, tenancy, SSO, and session requirements comprehensively."
+                           },
+                           {
+                               "id":  "SEC02-BP02",
+                               "title":  "Use temporary credentials",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "The reviewed evidence documents two positive temporary-credential configurations: DepGuardOperator has an inspected policy permitting sts:AssumeRole to DepGuardDeployRole, whose trust relationship requires aws:MultiFactorAuthPresent=true; AgentCore execution role trust is assigned to bedrock-agentcore.amazonaws.com with aws:SourceAccount and aws:SourceArn conditions. These are configuration records, not proof that all human and machine identities use short-lived credentials. The CLI uses the depguard-admin profile, but the documentation delegates credential resolution to Boto3 without identifying the underlying credential provider, session duration, or actual role-session evidence. A complete identity and credential inventory and authoritative review of long-lived access keys are unavailable."
+                           },
+                           {
+                               "id":  "SEC02-BP03",
+                               "title":  "Store and use secrets securely",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "coding guidance discourages committing secrets, but the operational secret inventory, managed storage, rotation, and access monitoring outcomes are not demonstrated. The token-unset behavior is a concrete limitation for the local adapter, not evidence that AWS credentials are exposed."
+                           },
+                           {
+                               "id":  "SEC02-BP04",
+                               "title":  "Rely on a centralized identity provider for users and machines",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "The reviewed records identify an individual IAM user, DepGuardOperator, with no IAM group membership; an sts:AssumeRole path to DepGuardDeployRole whose trust relationship requires aws:MultiFactorAuthPresent=true; and a service execution role trusted by bedrock-agentcore.amazonaws.com with aws:SourceAccount and aws:SourceArn conditions. RULES.md documents AgentCoreWorkloadIdentity permission to obtain AgentCore workload identity tokens, scoped to AgentCore workload identity resources. These are IAM principal, role-assumption, and service-specific workload identity controls. They do not establish a centralized identity provider covering all human and machine identities, IAM Identity Center, external SAML/OIDC federation, SCIM lifecycle propagation, or centralized authentication audit. No such configuration was located in the reviewed repository scope; that is an evidence limitation, not proof that no organization-level identity provider exists elsewhere."
+                           },
+                           {
+                               "id":  "SEC02-BP05",
+                               "title":  "Audit and rotate credentials periodically",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "the MFA condition is a positive control on one trust relationship, but it does not demonstrate a periodic audit-and-rotation program across the workload identities."
+                           },
+                           {
+                               "id":  "SEC03-BP01",
+                               "title":  "Grant least privilege access in workload components",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "application tool capability is tightly allowlisted and there is meaningful identity separation and a targeted IAM least-privilege improvement. The role policy still includes a `Resource: \"*\"` statement whose scope is narrowed by a condition; this is not equivalent to resource scoping. Full permissions inventory, effective permission audit across all principals, automated unused-permission detection, drift detection, and review cadence are not demonstrated."
+                           },
+                           {
+                               "id":  "SEC03-BP02",
+                               "title":  "Use scalable and centralized permissions management in your workload",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "AWS IAM and the Harness/local allowlist provide layered, consistent coarse-grained authorization for the current single-capability prototype. The desired centralized application decision, policy version/audit lifecycle, and attribute/tenant-scale model are not demonstrated. The documentation\u0027s decision not to introduce Verified Permissions/Cedar solely for this prototype is proportionate, but should be revisited if multi-tenancy or delegated authorization is introduced."
+                           },
+                           {
+                               "id":  "SEC03-BP03",
+                               "title":  "Analyze public and cross-account access",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Low",
+                               "assessment_rationale":  "external-access analysis is enabled and produces a bounded point-in-time result. Organization-wide and multi-region coverage, internal access analysis, continuous alert routing, and documented public-access approval are not established."
+                           },
+                           {
+                               "id":  "SEC03-BP04",
+                               "title":  "Share resources securely within your organization",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "no organizational resource-sharing use case was identified in the inspected workload. The source document calls this provisionally Not Applicable, but the four-state review model used here does not include a separate N/A state. Therefore it is retained as NOT_DEMONSTRATED with a non-applicability candidate, not treated as a confirmed control failure. AWS RAM observations are regional and do not cover every cross-account access mechanism."
+                           },
+                           {
+                               "id":  "SEC03-BP05",
+                               "title":  "Share resources securely with a third party",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "no third-party resource-sharing requirement was identified. The source document calls this provisionally Not Applicable. Because the review status set has no N/A value and the regional inspection does not cover all possible external-access mechanisms, this remains NOT_DEMONSTRATED with a non-applicability candidate."
+                           },
+                           {
+                               "id":  "SEC04-BP01",
+                               "title":  "Configure service and application logging",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "service/runtime logging is demonstrably present and receives recent activity. Retention governance, protection, data minimization, permissions, coverage, and operational use are incomplete or unverified."
+                           },
+                           {
+                               "id":  "SEC04-BP02",
+                               "title":  "Prepare metrics, alarms, and dashboards",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "useful service metrics are available and can be filtered to the workload, but they are not shown to be converted into actionable monitored signals and response notifications."
+                           },
+                           {
+                               "id":  "SEC05-BP01",
+                               "title":  "Create network layers",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "loopback binding limits the development adapter to the local host, and AWS-managed service boundaries exist. However, a customer-managed layered network topology for the runtime was not demonstrated. `PUBLIC` does not prove anonymous access, but it does not establish VPC network-layer segmentation either. The managed service\u0027s internal controls were not independently assessed."
+                           },
+                           {
+                               "id":  "SEC05-BP02",
+                               "title":  "Control traffic flow within your network layers",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "The reviewed workload evidence does not demonstrate least-privilege network-flow controls across its network layers. The inspected AgentCore Runtime configuration reports networkMode: PUBLIC and no customer-managed VPC network configuration. No workload flow inventory or verified ingress/egress restrictions covering connection initiators, destinations, ports, protocols, and network-layer boundaries were supplied. The Harness tool allowlist and IAM invocation scope are application and identity authorization controls, not substitutes for network-layer traffic controls. The loopback-bound Red Team adapter is a local test interface and does not establish network segmentation for the deployed workload. Runtime resource policy inspection was denied for the available identities; this is an evidence limitation, not proof that the policy is absent."
+                           },
+                           {
+                               "id":  "SEC05-BP03",
+                               "title":  "Implement inspection-based protection",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "no inspection-based network-protection architecture associated with the workload was demonstrated. Absence of Network Firewall alone is not evidence that every possible inspection capability is absent, especially where the Runtime\u0027s managed network path has not been established."
+                           },
+                           {
+                               "id":  "SEC05-BP04",
+                               "title":  "Automate network protection",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "there is an application CI pipeline, but the evidence does not establish a network protection template/policy pipeline. Because the inspected Git tree is not every external deployment system, status is NOT_DEMONSTRATED rather than a universal claim that no such pipeline exists."
+                           },
+                           {
+                               "id":  "SEC06-BP01",
+                               "title":  "Perform vulnerability management",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "dependency monitoring and automated Python dependency auditing are meaningful controls, but they do not amount to full vulnerability management across build and runtime environments."
+                           },
+                           {
+                               "id":  "SEC06-BP02",
+                               "title":  "Provision compute from hardened images",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "managed Lambda runtime updates and dependency/source scanning provide supporting compute hygiene, but the customer-managed hardened-image and provenance outcomes are not demonstrated."
+                           },
+                           {
+                               "id":  "SEC06-BP03",
+                               "title":  "Reduce manual management and interactive access",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "model tool access and some IAM paths are constrained, but this does not fully establish operational compute access management. The missing resource policies mean effective access cannot be concluded for all runtime command/shell paths."
+                           },
+                           {
+                               "id":  "SEC06-BP04",
+                               "title":  "Validate software integrity",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "version pinning, tests, and token hashing do not establish publisher signature verification or signed build provenance. The inspected evidence does not show artifact signing or verification before deployment/execution."
+                           },
+                           {
+                               "id":  "SEC06-BP05",
+                               "title":  "Automate compute protection",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "dependency audits, update checks, source analysis, and managed runtime updates automate parts of compute protection. Artifact signing, deployed workload scanning, and automated remediation remain unproven."
+                           },
+                           {
+                               "id":  "SEC07-BP01",
+                               "title":  "Understand your data classification scheme",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "a classification vocabulary and a working local mapping mechanism exist, but the organizational scheme and data inventory/handling policy expected by the BP are not fully established."
+                           },
+                           {
+                               "id":  "SEC07-BP02",
+                               "title":  "Apply data protection controls based on data sensitivity",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "sensitivity-aware capture restrictions exist for one workflow, but the broad data-location, storage, access, and monitoring outcomes are not demonstrated across the workload."
+                           },
+                           {
+                               "id":  "SEC07-BP03",
+                               "title":  "Automate identification and classification",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "automated identification and a second independent report-side check are implemented within a limited local workflow. Environment-wide discovery, continuous monitoring, and alerting are not demonstrated."
+                           },
+                           {
+                               "id":  "SEC07-BP04",
+                               "title":  "Define scalable data lifecycle management",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "persistence exists, but persistence is not lifecycle management. The observed indefinite log retention and lack of approved retention/deletion controls mean the desired outcome is not demonstrated."
+                           },
+                           {
+                               "id":  "SEC08-BP01",
+                               "title":  "Implement secure key management",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "available evidence identifies only a point-in-time CloudWatch observation for one AgentCore runtime log group; no customer-managed KMS key ID was shown, but this does not establish absence of AWS-managed encryption. The reviewed records do not establish the workload key inventory, key policies, key-material handling, automated rotation, use monitoring, or key recovery/availability decisions."
+                           },
+                           {
+                               "id":  "SEC08-BP02",
+                               "title":  "Enforce encryption at rest",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "available evidence identifies local generated artifacts and two CloudWatch log groups, but does not provide a complete inventory of persistent stores or authoritative encryption settings for each store. The absence of a customer-managed KMS key ID in one log-group observation does not establish that data is unencrypted; encryption-at-rest enforcement remains unverified."
+                           },
+                           {
+                               "id":  "SEC08-BP03",
+                               "title":  "Automate data at rest protection",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "CI automation exists for application code, but this does not establish continuous storage posture scanning, storage configuration guardrails, or automated remediation/backup protection."
+                           },
+                           {
+                               "id":  "SEC08-BP04",
+                               "title":  "Enforce access control",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "IAM invocation scope and tool allowlisting constrain workload invocation and the available analysis capability, but do not establish authorization at each data store or access to decryption keys. External Access Analyzer coverage is limited to supported external-access resources in us-east-1, log access permissions have not been audited, and per-store resource and identity policies remain unverified."
+                           },
+                           {
+                               "id":  "SEC09-BP01",
+                               "title":  "Implement secure key and certificate management",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "the inspected stress-test client validates endpoint schemes and restricts cleartext HTTP to loopback by default; remote naive endpoints require HTTPS. These are transport endpoint controls, not a certificate or PKI lifecycle management process. The reviewed evidence does not establish certificate inventory, provisioning, secure private-key storage, renewal, revocation, expiry monitoring, or integration with dependent services. Secure transport usage alone does not demonstrate secure key and certificate management."
+                           },
+                           {
+                               "id":  "SEC09-BP02",
+                               "title":  "Enforce encryption in transit",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "the AWS service invocation path uses the AWS SDK and authenticated service API pattern, which is a positive control for that path. However, the evidence does not establish minimum TLS versions, cipher suites/PFS, rejection of plaintext on all public endpoints, or encryption of every internal service-to-service flow. The local HTTP adapter is loopback-only and should not be treated as a production public endpoint, but it would need separate protection if exposed beyond the host."
+                           },
+                           {
+                               "id":  "SEC09-BP03",
+                               "title":  "Authenticate network communications",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Low",
+                               "assessment_rationale":  "authenticated AWS API invocation and tool-level authorization are positive elements, but they do not establish authenticated, encrypted identity verification for every workload service-to-service communication."
+                           },
+                           {
+                               "id":  "SEC10-BP01",
+                               "title":  "Identify key personnel and external resources",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "vulnerability disclosure guidance and named repository ownership are not an incident-response contact roster. No current responder roster, backup/escalation contacts, external provider/regulator list, contact verification cadence, or ready-to-use responder access inventory was identified in the inspected repository."
+                           },
+                           {
+                               "id":  "SEC10-BP02",
+                               "title":  "Develop incident management plans",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "these documents describe security engineering and disclosure, not an incident management plan. No incident RACI, event severity taxonomy, out-of-band communication channel, escalation path, AWS response engagement process, or plan review/test record was identified."
+                           },
+                           {
+                               "id":  "SEC10-BP03",
+                               "title":  "Develop and test security incident response playbooks",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "adversarial test cases are not incident-response playbooks. They test whether the workload behaves within security boundaries; they do not define how responders contain, investigate, eradicate, recover, preserve evidence, or communicate during a real incident. No event-driven alert playbooks or responder procedures were identified."
+                           },
+                           {
+                               "id":  "SEC10-BP04",
+                               "title":  "Run simulations",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "structured adversarial testing is a meaningful security exercise and tests some attack vectors relevant to the workload. However, the evidence does not show incident-response team participation, responder roles, escalation/communications practice, operational containment/recovery, a recurring exercise schedule, or after-action improvement tracking. The Red Team PASS results must not be promoted into proof of incident response readiness."
+                           },
+                           {
+                               "id":  "SEC10-BP05",
+                               "title":  "Establish a framework for learning from incidents",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "documenting test results and engineering limitations is positive learning hygiene, but the reviewed materials do not establish an incident postmortem process, triggering threshold, blameless review template, ownership/due dates, or completion tracking for incident-derived actions."
+                           },
+                           {
+                               "id":  "SEC11-BP01",
+                               "title":  "Embed security ownership in workload teams, and train for application security",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "written project-level security expectations exist. No evidence demonstrates team roles/ownership model, training completion, security champions, review escalation criteria, or self-service secure configuration catalog. Documentation alone does not establish a training or ownership program."
+                           },
+                           {
+                               "id":  "SEC11-BP02",
+                               "title":  "Follow established secure coding guidelines",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "concrete secure coding rules are present and reflected in implementation/tests, but systematic organization-wide adoption, review enforcement, and update governance are not demonstrated."
+                           },
+                           {
+                               "id":  "SEC11-BP03",
+                               "title":  "Automate testing throughout the development and release lifecycle",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "security-relevant automated checks are integrated into CI, but lifecycle coverage and closed-loop finding management are incomplete or unverified."
+                           },
+                           {
+                               "id":  "SEC11-BP04",
+                               "title":  "Perform regular penetration testing",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "adversarial security tests exist, but the evidence does not establish a regular penetration-testing program against the application/API/cloud deployment, independent tester scope, scheduled/change-triggered tests, remediation-before-release criteria, or a findings-to-automation feedback loop. The existing Red Team suite is not by itself proof of a conventional penetration test."
+                           },
+                           {
+                               "id":  "SEC11-BP05",
+                               "title":  "Conduct code reviews",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "PR guidance exists, but the inspected PR snapshot does not show an approval and there is no inspected evidence of branch protection/required reviews or a policy that every change is approved by a different person. A draft PR with no reviews cannot substantiate this desired outcome."
+                           },
+                           {
+                               "id":  "SEC11-BP06",
+                               "title":  "Centralize services for packages and dependencies",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "Medium",
+                               "assessment_rationale":  "dependency inventory/monitoring and vulnerability audit controls exist, but centralized package sourcing, approval governance, and resilience to public upstream outages are not demonstrated."
+                           },
+                           {
+                               "id":  "SEC11-BP07",
+                               "title":  "Deploy software programmatically",
+                               "status":  "NOT_DEMONSTRATED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "programmatic deployment of a tested immutable artifact, environment configuration promotion, signing, and deployment verification are not demonstrated by the inspected repository workflow."
+                           },
+                           {
+                               "id":  "SEC11-BP08",
+                               "title":  "Regularly assess security properties of the pipelines",
+                               "status":  "PARTIALLY_IMPLEMENTED",
+                               "aws_inherent_bp_risk_label":  "High",
+                               "assessment_rationale":  "the current test job uses read-only token permissions and disables persisted checkout credentials, but comprehensive pipeline governance/integrity controls are not demonstrated."
+                           }
+                       ],
+    "limitations":  [
+                        "GitHub tracked files only; local untracked files not inspected",
+                        "AWS observations are dated and not live rechecks",
+                        "official Antigravity canonical manifest/coverage gate not passed"
+                    ]
+}

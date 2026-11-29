@@ -1,0 +1,17 @@
+﻿{
+    "record_type":  "local_unit_test_execution",
+    "recorded_at":  "2026-11-29T13:23:24.0387186-06:00",
+    "baseline_commit":  "c8201cd3a07c6d40e8418101f95a65559e87e2ba",
+    "executed_head":  "c8201cd3a07c6d40e8418101f95a65559e87e2ba",
+    "baseline_match":  true,
+    "tracked_worktree_clean":  true,
+    "index_clean":  true,
+    "python_version":  "3.13.0",
+    "test_command":  "python -m unittest discover -s tests -v",
+    "tests_run":  157,
+    "test_result":  "OK",
+    "observed_exit_code":  0,
+    "log_path":  "baseline-unit-tests-20261129.txt",
+    "log_sha256":  "F46E8F65F45F50843DB1548D080998F8CEDE51802D6B49925285E323E7A430F2",
+    "evidence_scope":  "Local automated tests; not live AWS control validation"
+}
