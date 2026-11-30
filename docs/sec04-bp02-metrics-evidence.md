@@ -18,7 +18,7 @@ The CloudWatch console exposed eight metrics using these dimensions:
 
 - EndpointQualifier: DEFAULT
 - HarnessId: DepGuardSentinel Harness ARN
-- Name: harness_DepGuardSentinel::DEFAULT
+- Name: <AGENTCORE_RUNTIME_NAME>::DEFAULT
 - Operation: InvokeAgentRuntime
 - Resource: DepGuard AgentCore Runtime ARN
 
@@ -144,4 +144,4 @@ Dimensions:
 - HarnessId: DepGuardSentinel
 - EndpointQualifier: DEFAULT
 - Operation: InvokeAgentRuntime
-- Resource: harness_DepGuardSentinel Runtime
+- Resource: <AGENTCORE_RUNTIME_NAME> Runtime

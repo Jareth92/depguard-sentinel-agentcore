@@ -68,7 +68,7 @@ step was identified in the inspected dependency configuration.
 
 The AgentCore Runtime reports:
 
-- Runtime: harness_DepGuardSentinel
+- Runtime: <AGENTCORE_RUNTIME_NAME>
 - Version: 2
 - Platform version: V2
 - Container URI:

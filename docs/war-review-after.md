@@ -36,7 +36,7 @@ This record preserves one manually verified IAM configuration observation associ
 Known architecture and invocation evidence from the work performed:
 
 - An AWS Bedrock AgentCore Harness named `DepGuardSentinel` (version 2, status READY) fronts the agent invocation.
-- The AgentCore Runtime named `harness_DepGuardSentinel` was observed READY, version 2, with network mode PUBLIC.
+- The AgentCore Runtime named `<AGENTCORE_RUNTIME_NAME>` was observed READY, version 2, with network mode PUBLIC.
 - The Harness allowed tool list contained `@analyze_manifest`.
 - Invocation used IAM SigV4; `AuthorizerConfigured=false` refers to no custom JWT authorizer and does not mean anonymous invocation.
 - The Python client performs the inline tool handoff locally, executes only the allowlisted `analyze_manifest`, and returns a tool result correlated by `tool_use_id`.
