@@ -35,7 +35,7 @@ The AgentCore Runtime configuration was queried using
 Observed configuration:
 
 - Runtime: harness_DepGuardSentinel
-- Runtime ID: harness_DepGuardSentinel-xg5UWVFic3
+- Runtime ID: `<AGENTCORE_RUNTIME_ID>`
 - Status: READY
 - Version: 2
 - Network mode: PUBLIC
