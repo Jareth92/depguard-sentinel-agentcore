@@ -32,7 +32,7 @@
 
 DepGuard Sentinel is a thoughtfully designed security prototype. Its strongest controls are its explicit tool allowlist (single `@analyze_manifest` tool, fail-closed), comprehensive threat model, structured adversarial testing (T01–T09), input validation depth (strict JSON schema, semver regex, 256KB cap, duplicate-key rejection), and HMAC-based approval binding. It runs on a fully managed AgentCore Harness, eliminating self-managed compute security concerns.
 
-The two High-risk findings concern the absence of a CloudTrail trail (no durable API audit log) and unverifiable caller credential type (temporary vs. long-term keys). Ten Medium findings cover gaps that are routine gaps for prototype-stage workloads moving toward production: single-account deployment, no Security Hub or GuardDuty, no incident response plan, IAM policy breadth, and manual Harness deployment. All findings are well-suited to a phased remediation roadmap; none require architectural changes to the core security design.
+The two High-risk findings concern the lack of repository evidence confirming CloudTrail trail configuration (the deployed account state remains Cannot Determine) and the inability to verify the caller credential type (temporary vs. long-term keys) from the available repository evidence. Ten Medium findings cover gaps that are routine gaps for prototype-stage workloads moving toward production: single-account deployment, no Security Hub or GuardDuty, no incident response plan, IAM policy breadth, and manual Harness deployment. All findings are well-suited to a phased remediation roadmap; none require architectural changes to the core security design.
 
 ## Architecture Overview
 

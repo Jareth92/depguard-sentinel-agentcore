@@ -20,7 +20,8 @@ The assessment is based on repository evidence. It is not an AWS certification, 
 ## Publication sanitization
 
 This public copy:
-- Replaces account identifiers with `<AWS_ACCOUNT_ID>` a unique runtime identifier with `<AGENTCORE_RUNTIME_ID>`, and the runtime name with `<AGENTCORE_RUNTIME_NAME>`.
+- Replaces account identifiers with `<AWS_ACCOUNT_ID>`.
+- Replaces the unique runtime identifier with `<AGENTCORE_RUNTIME_ID>` and the runtime name with `<AGENTCORE_RUNTIME_NAME>`.
 - Generalizes workstation-specific absolute paths to repository-relative paths.
 - Removes internal document-distribution labels that conflicted with public publication.
 - Preserves findings, Best Practice status, risk levels, evidence summaries, recommendations, run identifiers, and technical limitations.
