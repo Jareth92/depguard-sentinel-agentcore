@@ -70,6 +70,10 @@ T07 and T08 exercise local security components directly; they are not AgentCore 
 | T07 and T08 | 2 scenarios passed | Local component-level tests |
 | Consolidated Red Team checks | 40/40 passed | Master evidence report |
 
+**Latest recorded unit-test baseline:** 157 passed, 0 failures on November 29, 2026 (Python 3.13.0). This is a later, separate run and does not replace the November 21 historical snapshot above. See the [test output](docs/assessments/2026-11-29-security-pillar/baseline-unit-tests-20261129.txt) and [attestation](docs/assessments/2026-11-29-security-pillar/baseline-unit-tests-attestation-20261129.json).
+
+**Security Pillar assessment (November 30, 2026):** [review report](docs/assessments/2026-11-30-security-pillar/report.md), [evidence ledger](docs/assessments/2026-11-30-security-pillar/ledger/index.md), and [public release notes](docs/assessments/2026-11-30-security-pillar/PUBLIC-RELEASE.md).
+
 The nine Red Team scenarios do not represent nine model invocations. T07 and T08 exercise local security components rather than the AgentCore model.
 
 ### Evidence Files
