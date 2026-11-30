@@ -1,0 +1,14 @@
+{
+  "valid": true,
+  "retrieval_method": "mcp_toc_index",
+  "source": "https://docs.aws.amazon.com/wellarchitected/latest/framework/toc-contents.json",
+  "retrieved_at": "2026-11-30T05:22:02Z",
+  "pillar_total": 7,
+  "question_total": 11,
+  "bp_total": 52,
+  "index_total_length": 34791,
+  "appendix_match": "prefix_group",
+  "questions_per_pillar": { "security": 11 },
+  "bps_per_pillar": { "security": 52 },
+  "errors": []
+}

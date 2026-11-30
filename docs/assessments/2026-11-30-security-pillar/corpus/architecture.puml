@@ -1,0 +1,50 @@
+@startuml DepGuard Sentinel Architecture
+title DepGuard Sentinel — Component Diagram (run 20261130T052202Z-sec-k8p4)
+
+actor "Developer / CI" as Dev
+
+package "Local / GitHub Actions" {
+  component "invoke_harness.py\nscripts/" as InvokeScript
+  component "redteam_adapter.py\nscripts/" as RedTeam
+  component "GitHub Actions CI\n(pip-audit, Dependabot)" as CI
+}
+
+package "Amazon Bedrock AgentCore\nnetworkMode: PUBLIC\nus-east-1" {
+  component "AgentCore Harness\namazon.nova-lite-v1:0" as Harness
+  component "@analyze_manifest\n(allowlisted tool)" as Tool
+  component "depguard/\n  analyze_manifest.py\n  raw_argument_validator.py\n  data_classification.py\n  confidentiality.py\n  approval_handler.py\n  approval_binding.py\n  agentcore_client.py" as Core
+}
+
+package "AWS IAM" {
+  component "DepGuardSentinelExecutionRole\n+ DepGuardSentinelExecutionPolicy" as IAMRole
+}
+
+package "AWS Observability (permissions only)" {
+  component "CloudWatch Logs" as CWL
+  component "X-Ray" as XRay
+  component "AgentCore Metrics" as ACMetrics
+}
+
+Dev --> InvokeScript : runs locally
+Dev --> CI : pushes code
+InvokeScript --> Harness : HTTPS (temp creds)
+RedTeam --> Harness : HTTPS (temp creds / HMAC token)
+Harness --> Tool : invokes allowlisted tool
+Tool --> Core : routes to analyze_manifest
+Harness --> IAMRole : assumes
+Harness ..> CWL : logs (IAM only)
+Harness ..> XRay : traces (IAM only)
+Harness ..> ACMetrics : metrics (IAM only)
+
+note right of Harness
+  No VPC · No SGs · No WAF
+  Local adapter: 127.0.0.1:8787
+  DEPGUARD_REDTEAM_TOKEN optional
+end note
+
+note right of Core
+  Input: package.json (npm manifest)
+  Output: always TAINTED
+  Fail-closed on unknown tools/inputs
+end note
+@enduml
