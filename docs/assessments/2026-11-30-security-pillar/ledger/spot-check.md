@@ -1,4 +1,4 @@
-# Spot-Check — run 20261130T052202Z-sec-k8p4 — CONFIDENTIAL
+# Spot-Check — run 20261130T052202Z-sec-k8p4
 Sample: first BP of S01 (always) + first BP of S03, S04, S06, S07, S08, S10, S11, S12, S13 (ceil(i x 13 / 10) for i=2..10)
 Agent-checked, not machine-verified. Quotes confirmed against freshly re-read pages.
 

@@ -1,4 +1,4 @@
-> **Classification: CONFIDENTIAL** — This ledger contains sensitive infrastructure detail and unremediated security findings. Do not post to broadly visible channels without user consent.
+> **Public evidence ledger:** Account identifiers and workstation-specific paths are redacted. The recorded evidence, status classifications, and recommendations are preserved as assessed.
 
 # Well-Architected Review Evidence Ledger
 Workload: DepGuard Sentinel

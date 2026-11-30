@@ -26,7 +26,7 @@ An external-access analyzer was created with:
 - Name: depguard-external-access-us-east-1
 - Type: External access
 - Zone of trust: Current account
-- Account: 634393785889
+- Account: <AWS_ACCOUNT_ID>
 - Region: us-east-1
 - State: ACTIVE
 

@@ -1,6 +1,6 @@
 # Well-Architected Review: DepGuard Sentinel
 
-> **Classification: CONFIDENTIAL** — This report contains sensitive infrastructure details and unremediated security findings. Restrict distribution to authorized personnel. Do not post to broadly visible channels or ticketing systems without explicit approval.
+> **Public release note:** This report documents a repository-based Security Pillar assessment. Account identifiers and workstation-specific paths have been redacted; assessment statuses, findings, risk levels, and limitations are preserved. This is not an AWS certification or a complete assessment of the deployed account.
 
 ## Coverage Audit
 
@@ -17,7 +17,7 @@
 - Framework version source: https://docs.aws.amazon.com/wellarchitected/latest/framework/toc-contents.json — retrieved 2026-11-30T05:22:02Z via mcp_toc_index — total_length 34791
 - Corpus provenance: index_total_length 34791; pillar_total 7; question_total 11 (security pillar); bp_total 52 (security pillar)
 - Status distribution: Implemented 5 · Partially Implemented 24 · Not Implemented 2 · Not Applicable 15 · Cannot Determine 6
-- Evidence ledger: V:\DepGuardReview\depguard-sentinel-agentcore\aws-well-architected-review-ledger\ — 13 shard files (S01.md–S13.md), spot-check.md; each shard file holds one block per BP with URL, retrieval_method, read proof, verbatim opening and tail quotes, status, evidence, reason, and recommendation
+- Evidence ledger: docs/assessments/2026-11-30-security-pillar/ledger/ — 13 shard files (S01.md–S13.md), spot-check.md; each shard file holds one block per BP with URL, retrieval_method, read proof, verbatim opening and tail quotes, status, evidence, reason, and recommendation
 
 ## Executive Summary
 
@@ -109,7 +109,7 @@ DepGuard Sentinel invokes an Amazon Bedrock AgentCore Harness (Nova Lite model, 
 
 ## BP Ledger (compact: every in-scope Security Pillar BP)
 
-Evidence ledger: `V:\DepGuardReview\depguard-sentinel-agentcore\aws-well-architected-review-ledger\` — 13 shard files (S01.md–S13.md), spot-check.md
+Evidence ledger: `docs/assessments/2026-11-30-security-pillar/ledger/` — 13 shard files (S01.md–S13.md), spot-check.md
 
 ### SEC01 — Securely operate your workload
 

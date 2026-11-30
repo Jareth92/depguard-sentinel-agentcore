@@ -6,7 +6,7 @@
 - Pillar: Security
 - Question: SEC05 — Protecting networks
 - Region: us-east-1
-- Account: 634393785889
+- Account: <AWS_ACCOUNT_ID>
 - Observation date: 2026-11-27
 - Source: Local AWS Well-Architected Security TOC and workload inspection
 - Assessment type: Manual evidence-based assessment

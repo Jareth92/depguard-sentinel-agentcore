@@ -1,6 +1,6 @@
 # DepGuard Sentinel — IAM remediation evidence register
 
-**Classification:** CONFIDENTIAL — contains security configuration details.
+**Public evidence note:** Account identifiers are redacted as `<AWS_ACCOUNT_ID>`. Resource names, policy behavior, and observed simulator results are retained; this is not a full role-wide permission audit.
 
 ## Scope
 
@@ -14,7 +14,7 @@ Command used:
 
 ```powershell
 aws iam get-policy-version `
-  --policy-arn arn:aws:iam::634393785889:policy/DepGuardSentinelExecutionPolicy `
+  --policy-arn arn:aws:iam::<AWS_ACCOUNT_ID>:policy/DepGuardSentinelExecutionPolicy `
   --version-id v1 `
   --query "PolicyVersion.Document.Statement[?Sid=='PublicContainerBearerToken']" `
   --output json `
@@ -41,7 +41,7 @@ Command used:
 
 ```powershell
 aws iam get-policy-version `
-  --policy-arn arn:aws:iam::634393785889:policy/DepGuardSentinelExecutionPolicy `
+  --policy-arn arn:aws:iam::<AWS_ACCOUNT_ID>:policy/DepGuardSentinelExecutionPolicy `
   --version-id v2 `
   --query "PolicyVersion.Document.Statement[?Sid=='PublicContainerBearerToken']" `
   --output json `

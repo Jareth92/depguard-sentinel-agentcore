@@ -1,4 +1,4 @@
-> **Classification: CONFIDENTIAL** — Contains workload security details. Restrict distribution.
+> **Historical IAM snapshot — superseded for the current Security Pillar assessment.** This document records an earlier, scoped IAM observation. The complete 52-practice Security Pillar review is documented in [the November 30 assessment](assessments/2026-11-30-security-pillar/report.md). Account identifiers are redacted in this public copy.
 
 # Well-Architected Review: DepGuard Sentinel
 
@@ -195,7 +195,7 @@ One manually selected improvement is documented separately: restrict the `sts:Ge
 - **Reference**: SEC03-BP01-related least-privilege observation
 - **Severity**: Not assigned
 - **State at baseline**: Open
-- **Resource**: `arn:aws:iam::634393785889:policy/DepGuardSentinelExecutionPolicy`, version `v1`
+- **Resource**: `arn:aws:iam::<AWS_ACCOUNT_ID>:policy/DepGuardSentinelExecutionPolicy`, version `v1`
 - **Statement**: `PublicContainerBearerToken`
 - **Evidence**: historical `get-policy-version --version-id v1` output showed `Effect: Allow`, `Action: sts:GetServiceBearerToken`, `Resource: *`, with no `Condition` element.
 - **File/line**: Not applicable; this evidence is an AWS-managed IAM policy version, not a repository file.

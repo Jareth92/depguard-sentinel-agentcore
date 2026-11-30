@@ -1,4 +1,4 @@
-> **Classification: CONFIDENTIAL** — Contains workload security details. Restrict distribution.
+> **Historical IAM snapshot — superseded for the current Security Pillar assessment.** This document records an earlier, scoped IAM observation. The complete 52-practice Security Pillar review is documented in [the November 30 assessment](assessments/2026-11-30-security-pillar/report.md). Account identifiers are redacted in this public copy.
 
 # Well-Architected Review: DepGuard Sentinel
 
@@ -195,7 +195,7 @@ One manually selected improvement is documented separately: restrict the `sts:Ge
 - **Reference**: SEC03-BP01-related least-privilege observation
 - **Severity**: Not assigned by the official skill
 - **State after change**: Remediated for the specific `PublicContainerBearerToken` statement
-- **Resource**: `arn:aws:iam::634393785889:policy/DepGuardSentinelExecutionPolicy`, default version `v2`
+- **Resource**: `arn:aws:iam::<AWS_ACCOUNT_ID>:policy/DepGuardSentinelExecutionPolicy`, default version `v2`
 - **Attachment**: `DepGuardSentinelExecutionPolicy` was confirmed attached to `DepGuardSentinelExecutionRole`; `AttachmentCount` returned `1`.
 - **Change**: Added `Condition.StringEquals.sts:AWSServiceName = ecr-public.amazonaws.com` while retaining the action and `Resource: *`.
 - **Simulation evidence**: role-based `SimulatePrincipalPolicy` returned `allowed` for ECR Public and `implicitDeny` for CodeArtifact; both returned `MissingContext: []` after supplying the CloudWatch namespace context used by another statement in the role policy.
