@@ -1,0 +1,26 @@
+DepGuard Sentinel — Assessment Package Validation
+Date: 2026-11-29
+Source baseline: c8201cd3a07c6d40e8418101f95a65559e87e2ba
+
+Assessment controls: 52
+PARTIALLY_IMPLEMENTED: 26
+NOT_DEMONSTRATED: 26
+Source references: 116
+
+Detailed blocks identical across consolidated and section reports:
+52/52
+
+Statuses matching the matrix:
+52/52
+
+Executive summary rows matching the matrix:
+4/4
+
+Per-question distribution rows matching the matrix:
+11/11
+
+Final consistency failures: 0
+
+Assessment status: MANUAL, EVIDENCE-BASED INTERIM REVIEW.
+This is not an official AWS Well-Architected Tool score or completed
+Antigravity skill execution. ACQUIRE_CORPUS remains NOT_PASSED.
